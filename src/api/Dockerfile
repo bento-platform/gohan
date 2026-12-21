@@ -2,7 +2,7 @@ ARG BUILDER_BASE_IMAGE
 ARG BASE_PROD_IMAGE
 
 # Stage 1 - builder
-FROM $BUILDER_BASE_IMAGE AS builder
+FROM golang:1.26-trixie AS builder
 
 # Maintainer
 LABEL maintainer="Brennan Brouillette <brennan.brouillette@computationalgenomics.ca>"
@@ -15,7 +15,7 @@ COPY . .
 RUN go mod vendor && \
     go build -ldflags="-s -w" -o gohan_api
 
-FROM $BASE_PROD_IMAGE
+FROM ghcr.io/bento-platform/bento_base_image:plain-debian-2026.12.15
 
 # Debian updates
 #  - tabix for indexing VCFs
