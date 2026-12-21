@@ -1,6 +1,4 @@
-ARG BASE_DEV_IMAGE
-
-FROM $BASE_DEV_IMAGE
+FROM ghcr.io/bento-platform/bento_base_image:golang-debian-2026.12.15
 
 LABEL org.opencontainers.image.description="Local development image for Bento Gohan."
 LABEL devcontainer.metadata='[{ \
@@ -25,7 +23,7 @@ RUN apt-get update -y && \
     apt-get install -y tabix && \
     rm -rf /var/lib/apt/lists/*
 
-RUN go install github.com/air-verse/air@v1.67.4
+RUN go install github.com/air-verse/air@v1.68.0
 
 COPY go.mod go.sum ./
 RUN go mod download && go mod vendor
