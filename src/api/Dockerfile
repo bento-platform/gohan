@@ -2,7 +2,7 @@ ARG BUILDER_BASE_IMAGE
 ARG BASE_PROD_IMAGE
 
 # Stage 1 - builder
-FROM golang:1.26-trixie AS builder
+FROM golang:1.27-trixie AS builder
 
 # Maintainer
 LABEL maintainer="Brennan Brouillette <brennan.brouillette@computationalgenomics.ca>"
